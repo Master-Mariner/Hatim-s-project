@@ -22,7 +22,7 @@ export const ctx = {
   sim: new Sim(), voice: new Voice(), store, D, lang: store.get('lang', 'en'), view: null, simActive: false, cleanup: null,
   t(k) { return (UI[this.lang] || UI.en)[k] || UI.en[k] || k; },
   esc: s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
-  go(v, arg) { location.hash = '#/' + v + (arg ? '/' + arg : ''); },
+  go(v, arg) { this.pendingArg = arg || ''; const h = '#' + v; if (location.hash === h) route(); else location.hash = h; },
   modal(html) { document.getElementById('modalBody').innerHTML = html; document.getElementById('modal').hidden = false; },
   speak(t) { this.voice.speak(t); },
 };
@@ -42,12 +42,12 @@ let routeToken = 0;
 function route() {
   if (ctx.cleanup) { try { ctx.cleanup(); } catch (e) { console.error(e); } ctx.cleanup = null; }
   ctx.simActive = false; ctx.voice.stop();
-  const [, v, arg] = location.hash.split('/'); ctx.view = v || 'dash'; applyLang(); window.scrollTo(0, 0); main.scrollTop = 0;
+  const parts = location.hash.replace(/^#\/?/, '').split('/'); const v = parts[0], arg = parts[1] || ctx.pendingArg || ''; ctx.pendingArg = ''; ctx.view = v || 'dash'; applyLang(); window.scrollTo(0, 0); main.scrollTop = 0;
   if (!v || !ROUTES[v]) return dashboard();
   main.innerHTML = ''; const root = document.createElement('div'); main.appendChild(root);
   const back = document.createElement('button'); back.className = 'nav-back'; back.textContent = '← ' + ctx.t('dash'); back.onclick = () => ctx.go(''); root.appendChild(back);
   const body = document.createElement('div'); root.appendChild(body);
-  const token = ++routeToken; const r = ROUTES[v](ctx, body, decodeURIComponent(arg || ''));
+  const token = ++routeToken; const r = ROUTES[v](ctx, body, decodeURIComponent(arg));
   if (r && typeof r.then === 'function') r.then(fn => { if (token === routeToken) ctx.cleanup = fn || null; else if (fn) fn(); }); else ctx.cleanup = r || null;
 }
 window.addEventListener('hashchange', route);
