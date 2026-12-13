@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PA-28-161 Warrior II — Flight Training Simulator</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <button id="brand" aria-label="Dashboard"><span class="logo">✈</span><span><b>PA-28-161 WARRIOR II</b><small id="tagline">Flight Training Simulator</small></span></button>
+  <input id="search" type="search" placeholder="Search reference…" aria-label="Search aircraft reference">
+  <div class="spacer"></div>
+  <button id="langBtn" title="Interface language">EN / عربي</button>
+  <button id="assumpBtn" title="Simulation assumptions">ⓘ</button>
+</header>
+<main id="view"></main>
+<footer id="voicebar">
+  <span class="vstat" id="vstat">Voice instructor</span>
+  <button id="vPlay" title="Play / repeat">▶ Play</button><button id="vPause">❚❚ Pause</button><button id="vResume">⏵ Resume</button><button id="vStop">■ Stop</button><button id="vRepeat">↻ Repeat</button>
+  <label>Speed <input id="vRate" type="range" min="0.6" max="1.3" step="0.05" value="0.95"></label>
+  <label>Volume <input id="vVol" type="range" min="0" max="1" step="0.05" value="1"></label>
+  <span class="disc">Educational simulation — not approved flight training; not for real aircraft operation.</span>
+</footer>
+<div id="modal" hidden><div class="card"><button id="modalX" class="x">✕</button><div id="modalBody"></div></div></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
